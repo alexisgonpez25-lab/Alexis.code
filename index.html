@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Alexis</title>
+    <link rel="stylesheet" href="sytles.css">
+</head>
+<body>
+
+    <!-- Barra de navegación fija -->
+    <nav class="navbar">
+        <div class="logo">alexis_dev</div>
+        <div class="enlaces">
+            <a href="#inicio">~/Inicio</a>
+            <a href="#habilidades">~/Habilidades</a>
+            <a href="#proyectos">~/Proyectos</a>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN 1: BIENVENIDA -->
+    <section id="inicio" class="seccion">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="botones">
+                    <div class="boton cerrar"></div>
+                    <div class="boton minimizar"></div>
+                    <div class="boton maximizar"></div>
+                </div>
+                <div class="titulo-ventana">bash - alexis@dev-env:~</div>
+            </div>
+            
+            <div class="terminal-body">
+                <div>
+                    <span class="prompt">alexis@dev-env:~$</span> 
+                    <span class="comando">./iniciar_perfil.sh</span>
+                </div>
+                <div class="respuesta">
+                    > Inicializando sistema... [OK]<br>
+                    > Hola, soy <span class="resaltado">Alexis</span>.<br>
+                    > Estudiante de Ingeniería en Computación.<br>
+                    > Especializado en <span class="resaltado">C++, Bases de Datos y Redes</span>.<br>
+                    > Enfocado en optimizar procesos y construir arquitectura robusta.
+                </div>
+                <div>
+                    <span class="prompt">alexis@dev-env:~$</span> 
+                    <span class="comando">cat proximos_pasos.txt</span>
+                </div>
+                <div class="respuesta">
+                    Desplázate hacia abajo para ver mis herramientas y código.
+                </div>
+                <div>
+                    <span class="prompt">alexis@dev-env:~$</span>
+                    <span class="cursor"></span>
+                </div>
+                <a href="#proyectos" class="btn-accion">Ejecutar ./ver_proyectos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: HABILIDADES (En construcción) -->
+    <section id="habilidades" class="seccion seccion-oscura">
+        <h2 class="titulo-seccion"><span class="prompt">>></span> Stack_Tecnológico</h2>
+
+        <div class="contenedor-habilidades">
+            <div class="tarjeta-habilidad">
+                <h3><span class="comando">./Lenguajes</span></h3>
+                <div class="tags">
+                    <span class="tag">C++</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">MATLAB / Octave</span>
+                </div>
+            </div>
+
+            <div class="tarjeta-habilidad">
+                <h3><span class="comando">./Bases_de_Datos</span></h3>
+                <div class="tags">
+                    <span class="tag">MySQL</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">SQL Server</span>
+                </div>
+            </div>
+
+            <div class="tarjeta-habilidad">
+                <h3><span class="comando">Redes_y_Sistemas</span></h3>
+                <div class="tags">
+                    <span class="tag">Cisco Packet Tracer</span>
+                    <span class="tag">Topologías de Red</span>
+                    <span class="tag">Enrutamiento e IPs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: PROYECTOS (En construcción) -->
+    <section id="proyectos" class="seccion">
+        <h2 class="titulo-seccion"><span class="prompt">>></span> Directorio_de_Proyectos</h2>
+        
+        <div class="contenedor-proyectos">
+            
+            <div class="tarjeta-proyecto">
+                <div class="cabecera-proyecto">
+                    <span class="icono-carpeta">📁</span>
+                    <h3>simulacion_topologias.pkt</h3>
+                </div>
+                <p class="descripcion-proyecto">
+                    Configuración avanzada de enrutamiento y resolución de solapamiento de IPs para arquitecturas de red complejas (topologías Building-1 y Town-Hall). Aseguramiento de conectividad mediante pruebas de ping estructuradas.
+                </p>
+                <div class="tags-proyecto">
+                    <span class="tag">Cisco Packet Tracer</span>
+                    <span class="tag">Networking</span>
+                </div>
+                <div class="enlaces-proyecto">
+                    <a href="#" class="btn-codigo">cat ver_detalles.md</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-proyecto">
+                <div class="cabecera-proyecto">
+                    <span class="icono-carpeta">📁</span>
+                    <h3>analisis_gestores_sql.pdf</h3>
+                </div>
+                <p class="descripcion-proyecto">
+                    Investigación técnica comparativa, reporte de características y documentación de requisitos de instalación y despliegue de los principales sistemas gestores de bases de datos relacionales del mercado.
+                </p>
+                <div class="tags-proyecto">
+                    <span class="tag">MySQL</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">SQL Server</span>
+                </div>
+                <div class="enlaces-proyecto">
+                    <a href="#" class="btn-codigo">cat ver_reporte.md</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-proyecto">
+                <div class="cabecera-proyecto">
+                    <span class="icono-carpeta">📁</span>
+                    <h3>sistema_empleados.php</h3>
+                </div>
+                <p class="descripcion-proyecto">
+                    Desarrollo de lógica backend para la gestión de personal. Incluye módulos de registro, lectura y scripts críticos para la modificación de datos (empleados_actualiza) asegurando la integridad de la información.
+                </p>
+                <div class="tags-proyecto">
+                    <span class="tag">PHP</span>
+                    <span class="tag">Backend</span>
+                    <span class="tag">SQL</span>
+                </div>
+                <div class="enlaces-proyecto">
+                    <a href="#" class="btn-codigo">git clone repo</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-proyecto">
+                <div class="cabecera-proyecto">
+                    <span class="icono-carpeta">📁</span>
+                    <h3>aproximacion_maclaurin.m</h3>
+                </div>
+                <p class="descripcion-proyecto">
+                    Desarrollo de un script computacional para calcular aproximaciones de la función trigonométrica sin(x) utilizando series de Maclaurin, aplicando conceptos de métodos numéricos para minimizar el margen de error.
+                </p>
+                <div class="tags-proyecto">
+                    <span class="tag">MATLAB / Octave</span>
+                    <span class="tag">Matemáticas Aplicadas</span>
+                </div>
+                <div class="enlaces-proyecto">
+                    <a href="#" class="btn-codigo">git clone repo</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

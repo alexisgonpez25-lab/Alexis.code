@@ -1,0 +1,291 @@
+/* --- RESET Y COMPORTAMIENTO GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Esto hace que al dar clic en un enlace de la navbar, baje suavemente */
+    scroll-behavior: smooth; 
+}
+
+body {
+    background-color: #0d1117; 
+    color: #c9d1d9;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace; 
+}
+
+/* --- BARRA DE NAVEGACIÓN (NUEVO) --- */
+.navbar {
+    position: fixed; /* Se queda pegada arriba */
+    top: 0;
+    width: 100%;
+    background-color: rgba(13, 17, 23, 0.9); /* Ligeramente transparente */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    border-bottom: 1px solid #30363d;
+    z-index: 1000; /* Asegura que esté por encima de todo */
+}
+
+.navbar .logo {
+    color: #7ee787;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.navbar .enlaces a {
+    color: #c9d1d9;
+    text-decoration: none;
+    margin-left: 30px;
+    transition: color 0.3s ease;
+}
+
+.navbar .enlaces a:hover {
+    color: #58a6ff;
+}
+
+/* --- ESTRUCTURA DE LAS SECCIONES (NUEVO) --- */
+.seccion {
+    min-height: 100vh; /* Cada sección ocupa al menos toda la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px 20px 20px; /* Espacio arriba para que la navbar no tape el contenido */
+}
+
+.seccion-oscura {
+    background-color: #161b22; /* Intercala colores para separar secciones */
+    border-top: 1px solid #30363d;
+    border-bottom: 1px solid #30363d;
+}
+
+.titulo-seccion {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #e6edf3;
+}
+
+.texto-temporal {
+    color: #8b949e;
+    font-style: italic;
+    text-align: center;
+}
+
+/* --- CONTENEDOR PRINCIPAL DE LA TERMINAL (MODIFICADO) --- */
+.terminal-window {
+    width: 100%;
+    max-width: 800px;
+    background-color: #161b22;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    border: 1px solid #30363d;
+}
+
+/* --- BARRA SUPERIOR Y BOTONES (SIN CAMBIOS) --- */
+.terminal-header {
+    background-color: #21262d;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #30363d;
+}
+
+.botones { display: flex; gap: 8px; }
+.boton { width: 12px; height: 12px; border-radius: 50%; }
+.cerrar { background-color: #ff5f56; }
+.minimizar { background-color: #ffbd2e; }
+.maximizar { background-color: #27c93f; }
+
+.titulo-ventana {
+    margin: 0 auto;
+    color: #8b949e;
+    font-size: 0.9rem;
+    user-select: none;
+}
+
+/* --- CONTENIDO DE LA TERMINAL Y TEXTOS (SIN CAMBIOS) --- */
+.terminal-body {
+    padding: 30px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.prompt { color: #58a6ff; font-weight: bold; margin-right: 8px; }
+.comando { color: #79c0ff; }
+.respuesta { color: #e6edf3; margin-bottom: 20px; margin-top: 10px; }
+.resaltado { color: #7ee787; font-weight: bold; }
+
+/* --- ANIMACIÓN DEL CURSOR (SIN CAMBIOS) --- */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2rem;
+    background-color: #c9d1d9;
+    vertical-align: middle;
+    animation: parpadeo 1s step-end infinite;
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- BOTÓN DE LLAMADA A LA ACCIÓN (SIN CAMBIOS) --- */
+.btn-accion {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #7ee787;
+    border: 1px solid #7ee787;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-accion:hover {
+    background-color: #7ee787;
+    color: #0d1117;
+    box-shadow: 0 0 10px rgba(126, 231, 135, 0.4);
+}
+
+/* --- SECCIÓN HABILIDADES (NUEVO) --- */
+.contenedor-habilidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 20px;
+}
+
+.tarjeta-habilidad {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 25px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-habilidad:hover {
+    transform: translateY(-5px);
+    border-color: #58a6ff;
+}
+
+.tarjeta-habilidad h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #e6edf3;
+    border-bottom: 1px dashed #30363d;
+    padding-bottom: 10px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+.tag {
+    background-color: rgba(88, 166, 255, 0.1);
+    color: #79c0ff;
+    border: 1px solid rgba(88, 166, 255, 0.4);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.tag:hover {
+    background-color: rgba(88, 166, 255, 0.2);
+    border-color: #79c0ff;
+}
+
+/* --- SECCIÓN PROYECTOS (NUEVO) --- */
+.contenedor-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Tarjetas un poco más anchas que las de habilidades */
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 20px;
+}
+
+.tarjeta-proyecto {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    border-color: #7ee787; /* Borde verde al hacer hover para los proyectos */
+}
+
+.cabecera-proyecto {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.icono-carpeta {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.cabecera-proyecto h3 {
+    font-size: 1.2rem;
+    color: #58a6ff;
+    /* --- LÍNEAS NUEVAS PARA ARREGLAR EL DESBORDAMIENTO --- */
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    padding-right: 10px; /* Un poco de respiro del lado derecho */
+}
+
+.descripcion-proyecto {
+    color: #8b949e;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Empuja los enlaces hacia el fondo si las descripciones tienen distinto tamaño */
+}
+
+.tags-proyecto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.enlaces-proyecto {
+    border-top: 1px dashed #30363d;
+    padding-top: 15px;
+}
+
+.btn-codigo {
+    color: #c9d1d9;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.btn-codigo:hover {
+    color: #7ee787; /* Se ilumina en verde al pasar el ratón */
+}
+
+.btn-codigo::before {
+    content: ">_ ";
+    color: #7ee787;
+}
